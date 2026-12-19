@@ -11,9 +11,9 @@ TagManager:
   - Ground
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Climbing
+  - Player
+  - Background
   - 
   - 
   - 
@@ -49,6 +49,9 @@ TagManager:
     locked: 0
   - name: Platforms
     uniqueID: 462003
+    locked: 0
+  - name: Climbing
+    uniqueID: 3449915805
     locked: 0
   - name: Player
     uniqueID: 3818289959

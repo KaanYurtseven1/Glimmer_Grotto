@@ -5,12 +5,18 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] float runSpeed = 10f;
     [SerializeField] float jumpSpeed = 25f;
+    [SerializeField] float climbSpeed = 5f;
     static readonly int IsRunningHash = Animator.StringToHash("isRunning"); // Cache the hash of the "isRunning" parameter in the Animator for better performance.
     static readonly int IsJumpingHash = Animator.StringToHash("isJumping"); // Cache the hash of the "isJumping" parameter in the Animator for better performance.
+    static readonly int IsClimbingHash = Animator.StringToHash("isClimbing"); // Cache the hash of the "isClimbing" parameter in the Animator for better performance.
+
     Vector2 moveInput;
     Rigidbody2D body;
     Animator animator;
     BoxCollider2D feetCollider;
+    CapsuleCollider2D bodyCollider;
+    int climbingMask;
+    float gravityScaleAtStart;
     int groundMask;
     const float coyoteTime = 0.1f; // The amount of time the player can still jump after leaving the ground.
     float lastGroundedTime = float.NegativeInfinity; // The last time the player was grounded. Initialized to negative infinity so that the player can't jump immediately after starting the game.
@@ -20,8 +26,14 @@ public class PlayerMovement : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();     // finds the Rigidbody2D component from the GameObject that this script is attached to
         animator = GetComponent<Animator>();    // finds the Animator component from the GameObject that this script is attached to
+
         feetCollider = GetComponent<BoxCollider2D>();    // finds the BoxCollider2D component from the GameObject that this script is attached to
+        bodyCollider = GetComponent<CapsuleCollider2D>();    // finds the CapsuleCollider2D component from the GameObject that this script is attached to
+
+        climbingMask = LayerMask.GetMask("Climbing");
         groundMask = LayerMask.GetMask("Ground");
+
+        gravityScaleAtStart = body.gravityScale;    // Store the initial gravity scale of the Rigidbody2D component for later use.
     }
 
     void Update()
@@ -36,8 +48,15 @@ public class PlayerMovement : MonoBehaviour
 
         Run();
         FlipSprite();
+        ClimbLadder();
 
-        animator.SetBool(IsJumpingHash, !grounded);
+        bool onLadder = bodyCollider.IsTouchingLayers(climbingMask); // Check if the player is touching a ladder.   
+        bool climbingNow = onLadder && IsMovingVertically(); // Check if the player is climbing by checking if they are on a ladder and moving vertically.  
+        bool jumpingNow = !grounded && !onLadder; // Check if the player is jumping by checking if they are not grounded and not on a ladder.
+
+        animator.SetBool(IsJumpingHash, jumpingNow);
+        animator.SetBool(IsRunningHash, isMovingHorizontally() && !jumpingNow && !climbingNow); // Set the "isRunning" parameter in the Animator to true when the player is moving horizontally and not jumping or climbing. This will trigger the running animation.\
+
     }
 
     // Press D --> Move Action = (1,0) --> Player Input --> OnMove() --> moveInput = (1,0)
@@ -50,7 +69,6 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 playerVelocity = new Vector2(moveInput.x * runSpeed, body.velocity.y);
         body.velocity = playerVelocity;
-        animator.SetBool(IsRunningHash, isMovingHorizontally());    // Set the "isRunning" parameter in the Animator to true when the player is moving. This will trigger the running animation.
     }
 
     void FlipSprite()
@@ -66,6 +84,11 @@ public class PlayerMovement : MonoBehaviour
     bool isMovingHorizontally()
     {
         return Mathf.Abs(body.velocity.x) > Mathf.Epsilon;
+    }
+
+    bool IsMovingVertically()
+    {
+        return Mathf.Abs(body.velocity.y) > Mathf.Epsilon;
     }
 
     void OnJump(InputValue value)
@@ -101,4 +124,24 @@ public class PlayerMovement : MonoBehaviour
     {
         return feetCollider.IsTouchingLayers(groundMask);
     }
+
+    void ClimbLadder()
+    {
+        if (!bodyCollider.IsTouchingLayers(climbingMask))
+        {
+            body.gravityScale = gravityScaleAtStart; // Reset the gravity scale to its original value when the player is not climbing.
+            animator.SetBool(IsClimbingHash, false); // Set the "isClimbing" parameter in the Animator to false when the player is not climbing. This will stop the climbing animation.
+            return;
+        }
+
+        Vector2 climbVelocity = new Vector2(
+            body.velocity.x, moveInput.y * climbSpeed
+        );
+
+        body.velocity = climbVelocity;
+        body.gravityScale = 0f; // Set the gravity scale to 0 when the player is climbing, so they don't fall while on the ladder.
+        animator.SetBool(IsClimbingHash, IsMovingVertically()); // Set the "isClimbing" parameter in the Animator to true when the player is climbing. This will trigger the climbing animation.
+    }
+
+
 }
