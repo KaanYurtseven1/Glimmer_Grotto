@@ -1,0 +1,36 @@
+using System;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+public static class GlimmerGrottoPart7Part8Setup {
+ const string Root="Assets/";
+ static Sprite[] Sprites(string name){return AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/Sprites"}).Select(AssetDatabase.GUIDToAssetPath).Where(p=>System.IO.Path.GetFileNameWithoutExtension(p).Equals(name,StringComparison.OrdinalIgnoreCase)).SelectMany(p=>AssetDatabase.LoadAllAssetsAtPath(p).OfType<Sprite>()).OrderBy(s=>s.name,StringComparer.Ordinal).ToArray();}
+ static void Folder(string name){if(!AssetDatabase.IsValidFolder(Root+name))AssetDatabase.CreateFolder("Assets",name);}
+ static GameObject Prefab(GameObject obj,string name){var p=PrefabUtility.SaveAsPrefabAsset(obj,Root+"Prefabs/"+name+".prefab");UnityEngine.Object.DestroyImmediate(obj);return p;}
+ static GameObject Item(string name,Sprite sprite,int layer){var o=new GameObject(name);o.layer=layer;var r=o.AddComponent<SpriteRenderer>();r.sprite=sprite;r.sortingLayerName="Interactables";r.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat");if(!r.sharedMaterial)Debug.LogWarning("Check Sprite-Lit-Default material on "+name);var c=o.AddComponent<BoxCollider2D>();c.isTrigger=true;c.size=sprite.bounds.size;c.offset=sprite.bounds.center;return o;}
+ [MenuItem("Tools/Glimmer Grotto/Setup Part 7 & Part 8")]
+ public static void Setup(){try{
+ if(EditorApplication.isPlaying)throw new Exception("Stop Play Mode first.");
+ var coins=Sprites("SPA_Coins");var doors=Sprites("doorway-white");if(coins.Length<2||doors.Length==0)throw new Exception("Check SPA_Coins slicing and doorway-white sprite import.");
+ var paths=Enumerable.Range(1,3).Select(i=>Root+"Scenes/Level"+i+".unity").ToArray();if(paths.Any(p=>AssetDatabase.LoadAssetAtPath<SceneAsset>(p)))throw new Exception("Level scenes already exist. Setup will not overwrite them. Inspect or back up and remove them before retrying.");
+ if(!AssetDatabase.LoadAssetAtPath<SceneAsset>(Root+"Scenes/SampleScene.unity"))throw new Exception("SampleScene missing.");
+ if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
+ if(!EditorUtility.DisplayDialog("Part 7 & 8","Create three copies of SampleScene, prefabs and update Build Settings?","Setup","Cancel"))return;
+ Folder("Prefabs");Folder("Animations");
+ var tm=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);var layers=tm.FindProperty("layers");int layer=LayerMask.NameToLayer("Interactables");if(layer<0){layer=14;var slot=layers.GetArrayElementAtIndex(layer);if(!string.IsNullOrEmpty(slot.stringValue))throw new Exception("Layer 14 already occupied.");slot.stringValue="Interactables";}
+ var sorting=tm.FindProperty("m_SortingLayers");if(!SortingLayer.layers.Any(x=>x.name=="Interactables")){int i=sorting.arraySize;sorting.InsertArrayElementAtIndex(i);var e=sorting.GetArrayElementAtIndex(i);e.FindPropertyRelative("name").stringValue="Interactables";e.FindPropertyRelative("uniqueID").longValue=178462901; e.FindPropertyRelative("locked").boolValue=false;}tm.ApplyModifiedPropertiesWithoutUndo();AssetDatabase.SaveAssets();
+ int playerLayer=LayerMask.NameToLayer("Player");if(playerLayer<0)throw new Exception("Player layer missing.");for(int i=0;i<32;i++)Physics2D.IgnoreLayerCollision(layer,i,i!=playerLayer);
+ var physics=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/Physics2DSettings.asset")[0]);var matrix=physics.FindProperty("m_LayerCollisionMatrix");if(matrix!=null&&matrix.isArray&&matrix.arraySize==32){for(int i=0;i<32;i++){var row=matrix.GetArrayElementAtIndex(i);int bits=row.intValue;row.intValue=i==layer?1<<playerLayer:(i==playerLayer?bits|(1<<layer):bits&~(1<<layer));}physics.ApplyModifiedPropertiesWithoutUndo();}
+ var coin=Item("Coin",coins[0],layer);var pickup=coin.AddComponent<CoinPickup>();var audio=AssetDatabase.FindAssets("coin_pickup t:AudioClip").Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<AudioClip>).FirstOrDefault();if(audio){var so=new SerializedObject(pickup);so.FindProperty("coinPickupSound").objectReferenceValue=audio;so.ApplyModifiedPropertiesWithoutUndo();}else Debug.LogWarning("coin_pickup audio missing; assign later.");
+ string clipPath=Root+"Animations/CoinSpin.anim",ctrlPath=Root+"Animations/Coin.controller";var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);if(!clip){clip=new AnimationClip();AssetDatabase.CreateAsset(clip,clipPath);}clip.frameRate=10;var keys=coins.Concat(new[]{coins[0]}).Select((s,i)=>new ObjectReferenceKeyframe{time=i/10f,value=s}).ToArray();AnimationUtility.SetObjectReferenceCurve(clip,EditorCurveBinding.PPtrCurve("",typeof(SpriteRenderer),"m_Sprite"),keys);var settings=AnimationUtility.GetAnimationClipSettings(clip);settings.loopTime=true;AnimationUtility.SetAnimationClipSettings(clip,settings);var ctrl=AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);if(!ctrl){ctrl=AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);ctrl.AddMotion(clip);}coin.AddComponent<Animator>().runtimeAnimatorController=ctrl;var cp=Prefab(coin,"Coin");
+ var door=Item("Exit Door",doors[0],layer);door.AddComponent<LevelExit>();var dp=Prefab(door,"Exit Door");var session=new GameObject("GameSession");session.AddComponent<GameSession>();var sp=Prefab(session,"GameSession");
+ foreach(var path in paths){if(!AssetDatabase.CopyAsset(Root+"Scenes/SampleScene.unity",path))throw new Exception("Copy failed: "+path);var scene=EditorSceneManager.OpenScene(path);var player=UnityEngine.Object.FindObjectOfType<PlayerMovement>();if(!player)throw new Exception("Player missing in "+path);player.gameObject.tag="Player";PrefabUtility.RecordPrefabInstancePropertyModifications(player.gameObject);var pos=player.transform.position;var d=(GameObject)PrefabUtility.InstantiatePrefab(dp,scene);d.transform.position=pos+new Vector3(4,0,0);var c=(GameObject)PrefabUtility.InstantiatePrefab(cp,scene);c.transform.position=pos+new Vector3(2,0,0);PrefabUtility.InstantiatePrefab(sp,scene);
+ foreach(var light in UnityEngine.Object.FindObjectsOfType<Light2D>()){if(light.lightType!=Light2D.LightType.Global)continue;var so=new SerializedObject(light);var a=so.FindProperty("m_ApplyToSortingLayers");if(a!=null){int id=SortingLayer.NameToID("Interactables");if(!Enumerable.Range(0,a.arraySize).Any(i=>a.GetArrayElementAtIndex(i).intValue==id)){int n=a.arraySize;a.InsertArrayElementAtIndex(n);a.GetArrayElementAtIndex(n).intValue=id;so.ApplyModifiedPropertiesWithoutUndo();}}else Debug.LogWarning("Check Global Light Target Sorting Layers manually.");}
+ EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);}
+ EditorBuildSettings.scenes=paths.Select(p=>new EditorBuildSettingsScene(p,true)).ToArray();AssetDatabase.SaveAssets();EditorSceneManager.OpenScene(paths[0]);Debug.Log("Part 7/8 setup finished. Move doors and coins to valid positions in each level, verify lighting/collision/audio and test.");
+ }catch(Exception e){Debug.LogException(e);}}
+}
