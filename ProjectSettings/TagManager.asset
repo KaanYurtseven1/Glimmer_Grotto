@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -15,10 +16,10 @@ TagManager:
   - Player
   - Background
   - 
-  - 
-  - 
-  - 
-  - 
+  - Bouncing
+  - Enemy
+  - Hazards
+  - Bullet
   - 
   - 
   - 
@@ -52,6 +53,12 @@ TagManager:
     locked: 0
   - name: Climbing
     uniqueID: 3449915805
+    locked: 0
+  - name: Hazards
+    uniqueID: 183726542
+    locked: 0
+  - name: Enemy
+    uniqueID: 183726541
     locked: 0
   - name: Player
     uniqueID: 3818289959
