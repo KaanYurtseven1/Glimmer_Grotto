@@ -40,3 +40,10 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Internal development documentation
+/[Dd]ocs/
+
+# Internal project documents
+/CREDITS.md
+/GDD.md
