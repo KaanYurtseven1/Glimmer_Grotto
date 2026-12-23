@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5414359a976f8ccb447b8178b048bad0, type: 3}
+  m_Name: DLG_L4_Prison
+  m_EditorClassIdentifier: 
+  id: DLG_L4_Prison
+  lines:
+  - speaker: "Echo"
+    text: "Your sister is close. I can feel her memories."
+    portrait: {fileID: 0}
+  - speaker: "Kaan"
+    text: "Luna! Where are you?"
+    portrait: {fileID: 0}
+  - speaker: "Echo"
+    text: "Beyond the throne lies the heart of this cave. But the King will not let her go."
+    portrait: {fileID: 0}
+  - speaker: "Kaan"
+    text: "Then I'll make him."
+    portrait: {fileID: 0}
