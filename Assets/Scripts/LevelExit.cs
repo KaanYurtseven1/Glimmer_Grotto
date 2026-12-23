@@ -1,9 +1,24 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+
 public class LevelExit : MonoBehaviour {
- [SerializeField] float levelLoadDelay=1f;
- bool isLeaving;
- void OnTriggerEnter2D(Collider2D other){if(isLeaving||!other.CompareTag("Player"))return; if(GameSession.Instance&&!GameSession.Instance.BeginExit())return;isLeaving=true;StartCoroutine(LoadNextLevel());}
- IEnumerator LoadNextLevel(){yield return new WaitForSecondsRealtime(levelLoadDelay);int count=SceneManager.sceneCountInBuildSettings;if(count==0){isLeaving=false;if(GameSession.Instance)GameSession.Instance.EndExit();yield break;}if(GameSession.Instance)GameSession.Instance.EndExit();SceneManager.LoadScene((SceneManager.GetActiveScene().buildIndex+1)%count);}
+    [SerializeField] float levelLoadDelay = 1f;
+    bool isLeaving;
+
+    void OnTriggerEnter2D(Collider2D other) {
+        if (isLeaving || !other.CompareTag("Player")) return;
+        // In Level4 also refused until Luna has left; the player then has to enter the door again.
+        if (!SceneFlow.CanLeaveCurrentLevel()) return;
+        // Refused while the player is dying or another transition is running.
+        if (GameSession.Instance && !GameSession.Instance.BeginExit()) return;
+        isLeaving = true;
+        StartCoroutine(LoadNextLevel());
+    }
+
+    // The session stays in transition until the new scene has loaded, so a
+    // hazard touched in the last frame cannot cost a life.
+    IEnumerator LoadNextLevel() {
+        yield return new WaitForSecondsRealtime(levelLoadDelay);
+        SceneFlow.LoadNextLevel();
+    }
 }
