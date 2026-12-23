@@ -16,8 +16,10 @@ GameObject:
   - component: {fileID: 5218254796646084416}
   - component: {fileID: 8479065835430816808}
   - component: {fileID: 3840371178416917425}
+  - component: {fileID: 8400000001}
+  - component: {fileID: 8400000002}
   m_Layer: 7
-  m_Name: Kaan (Player)
+  m_Name: Rowan (Player)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -222,6 +224,13 @@ MonoBehaviour:
   deathKick: {x: 10, y: 20}
   bullet: {fileID: 7553925530345393719, guid: 35b1c41fb368a864886a1743b3c2d460, type: 3}
   gun: {fileID: 3285647932858290905}
+  attackCooldown: 0.4
+  shootSound: {fileID: 8300000, guid: 1e9d24798080cc946a830061535c5a09, type: 3}
+  deathSound: {fileID: 8300000, guid: 693ebe06223e0ab4b884d1cf83557314, type: 3}
+  bounceSound: {fileID: 8300000, guid: 9691e5c0b2168e849b4672776c29c067, type: 3}
+  shootVolume: 0.35
+  deathVolume: 0.65
+  bounceVolume: 0.45
 --- !u!61 &3840371178416917425
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -267,6 +276,30 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.52997977, y: 0.12}
   m_EdgeRadius: 0
+--- !u!114 &8400000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5134404453880521415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ce2d27d1eb40ac8e2ab805fb20fb99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8400000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5134404453880521415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d1451d961ab4e89950adc8b5d10f603, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7543235756868863851
 GameObject:
   m_ObjectHideFlags: 0
