@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L1_StoneOfPassage
   lines:
-  - speaker: "Echo"
-    text: "The Lumari carved Echo Stones to hold their memories."
+  - speaker: Echo
+    text: The Lumari carved Echo Stones to hold their memories.
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "Wake one, and the path it opens will stay open. Even death cannot close it."
+  - speaker: Echo
+    text: Wake one, and the path it opens will stay open. Even death cannot close
+      it.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "Then the cave will remember I was here."
+  - speaker: Rowan
+    text: Then the cave will remember I was here.
     portrait: {fileID: 0}

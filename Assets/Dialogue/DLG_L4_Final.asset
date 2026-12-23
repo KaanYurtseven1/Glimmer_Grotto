@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L4_Final
   lines:
-  - speaker: "Luna"
-    text: "You came all this way... for me?"
+  - speaker: Luna
+    text: You came all this way... for me?
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "I wasn't leaving without you."
+  - speaker: Rowan
+    text: I wasn't leaving without you.
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "The darkness has faded, but your memories will remain."
+  - speaker: Echo
+    text: The darkness has faded, but your memories will remain.
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "The cave remembers."
+  - speaker: Echo
+    text: The cave remembers.
     portrait: {fileID: 0}

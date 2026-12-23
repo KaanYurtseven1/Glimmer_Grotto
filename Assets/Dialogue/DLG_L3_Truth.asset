@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L3_Truth
   lines:
-  - speaker: "Echo"
-    text: "The corruption has a source. The creature below feeds on our memories."
+  - speaker: Echo
+    text: The corruption has a source. The creature below feeds on our memories.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "Is that what took Luna?"
+  - speaker: Rowan
+    text: Is that what took Luna?
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "Yes. The Gloop King guards the Heart of Echoes."
+  - speaker: Echo
+    text: Yes. The Gloop King guards the Heart of Echoes.
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "He is bound to its corrupted power. Defeat him, and the Heart can be purified."
+  - speaker: Echo
+    text: He is bound to its corrupted power. Defeat him, and the Heart can be purified.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "Then I'll take her back."
+  - speaker: Rowan
+    text: Then I'll take her back.
     portrait: {fileID: 0}

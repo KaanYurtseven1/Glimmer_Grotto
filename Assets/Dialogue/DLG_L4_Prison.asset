@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L4_Prison
   lines:
-  - speaker: "Echo"
-    text: "Your sister is close. I can feel her memories."
+  - speaker: Echo
+    text: Your sister is close. I can feel her memories.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "Luna! Where are you?"
+  - speaker: Rowan
+    text: Luna! Where are you?
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "Beyond the throne lies the heart of this cave. But the King will not let her go."
+  - speaker: Echo
+    text: Beyond the throne lies the heart of this cave. But the King will not let
+      her go.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "Then I'll make him."
+  - speaker: Rowan
+    text: Then I'll make him.
     portrait: {fileID: 0}

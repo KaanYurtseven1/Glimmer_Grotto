@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L1_Arrival
   lines:
-  - speaker: "Kaan"
-    text: "Luna went into these ruins to study them. She never came back."
+  - speaker: Rowan
+    text: Luna went into these ruins to study them. She never came back.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "I'm not leaving this cave without my sister."
+  - speaker: Rowan
+    text: I'm not leaving this cave without my sister.
     portrait: {fileID: 0}

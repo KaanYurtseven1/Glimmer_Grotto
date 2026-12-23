@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L1_MeetEcho
   lines:
-  - speaker: "Kaan"
-    text: "Luna? Can you hear me?"
+  - speaker: Rowan
+    text: Luna? Can you hear me?
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "Your voice will not reach her from here."
+  - speaker: Echo
+    text: Your voice will not reach her from here.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "Who are you? Where is my sister?"
+  - speaker: Rowan
+    text: Who are you? Where is my sister?
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "I am Echo, a memory the Lumari left behind."
+  - speaker: Echo
+    text: I am Echo, a memory the Lumari left behind.
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "Follow the blue lights. She is still alive."
+  - speaker: Echo
+    text: Follow the blue lights. She is still alive.
     portrait: {fileID: 0}

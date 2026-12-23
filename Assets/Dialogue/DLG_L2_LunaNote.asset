@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L2_LunaNote
   lines:
-  - speaker: "Luna's Note"
-    text: "Kaan, I found something beneath the ruins. The legends were true. If I don't return, follow the blue lights. \u2014 Luna"
+  - speaker: Luna's Note
+    text: "Rowan, I found something beneath the ruins. The legends were true. If
+      I don't return, follow the blue lights. \u2014 Luna"
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "Luna was here. I recognize her handwriting."
+  - speaker: Rowan
+    text: Luna was here. I recognize her handwriting.
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "She followed the same lights you did. Keep going."
+  - speaker: Echo
+    text: She followed the same lights you did. Keep going.
     portrait: {fileID: 0}

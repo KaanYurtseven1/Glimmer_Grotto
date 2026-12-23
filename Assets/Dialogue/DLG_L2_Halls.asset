@@ -14,15 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: DLG_L2_Halls
   lines:
-  - speaker: "Echo"
-    text: "These halls once belonged to the Lumari."
+  - speaker: Echo
+    text: These halls once belonged to the Lumari.
     portrait: {fileID: 0}
-  - speaker: "Kaan"
-    text: "What happened to them?"
+  - speaker: Rowan
+    text: What happened to them?
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "They found the Heart of Echoes, a crystal that keeps memories even after death."
+  - speaker: Echo
+    text: They found the Heart of Echoes, a crystal that keeps memories even after
+      death.
     portrait: {fileID: 0}
-  - speaker: "Echo"
-    text: "They tried to control it. Its power destroyed them and twisted the creatures of this cave."
+  - speaker: Echo
+    text: They tried to control it. Its power destroyed them and twisted the creatures
+      of this cave.
     portrait: {fileID: 0}

@@ -4,8 +4,9 @@ using UnityEngine.Rendering.Universal;
 
 // Everything that follows the boss defeat in Level4; sits on LunaDialogueAnchor.
 //   Boss defeated -> the Heart is purified, the prison opens, Luna can be rescued with E.
-//   Rescue dialogue completed -> Luna is rescued and the final exit opens.
-// GameSession owns both facts. Refresh shows them and is also used after a level load,
+//   Rescue dialogue completed -> Luna is rescued, the final exit opens and she walks out.
+//   Luna has left -> the player can leave too (see LunaExitSequence and SceneFlow).
+// GameSession owns these facts. Refresh shows them and is also used after a level load,
 // so sounds and light effects play only at the moment something happens.
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Interactable))]
@@ -26,6 +27,7 @@ public class RescueController : MonoBehaviour {
     [SerializeField] GameObject prisonFreed;
     [SerializeField] AudioClip rescueSound;
     [SerializeField] DialogueData rescueDialogue;
+    [SerializeField] LunaExitSequence luna;
 
     [Header("Final exit")]
     [SerializeField] PersistentObject exitGate; // no ID; its state follows the session
@@ -67,6 +69,7 @@ public class RescueController : MonoBehaviour {
         interactable.IsAvailable = defeated && !rescued;
         exitGate.SetOpen(defeated && rescued);
         exitDoor.SetActive(defeated && rescued);
+        if (rescued) luna.Begin();
     }
 
     // Raised once, at the kill; never after a level load.

@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 [DefaultExecutionOrder(-100)]
 public class GameSession : MonoBehaviour {
     public const int CoinsPerExtraLife = 10;
-    public const int CoinsInGame = 60; // Level1-4: 10 + 15 + 15 + 20
+    public const int CoinsInGame = 80; // Level1-4: 15 + 20 + 20 + 25
     public const int TotalSecrets = 4;
     public const int TotalMemories = 3;
 
@@ -20,7 +20,7 @@ public class GameSession : MonoBehaviour {
     class SessionState {
         public int lives, deaths, enemiesDefeated;
         public float playTime;
-        public bool bossDefeated, lunaRescued;
+        public bool bossDefeated, lunaRescued, lunaExited;
         public readonly HashSet<string> coins = new HashSet<string>();
         public readonly HashSet<string> secrets = new HashSet<string>();
         public readonly HashSet<string> stones = new HashSet<string>();
@@ -52,6 +52,7 @@ public class GameSession : MonoBehaviour {
     public float PlayTime => state.playTime;
     public bool BossDefeated => state.bossDefeated;
     public bool LunaRescued => state.lunaRescued;
+    public bool LunaExited => state.lunaExited; // she has walked out through the final exit
 
     public event Action StateChanged;
     public event Action GameOver;
@@ -204,6 +205,13 @@ public class GameSession : MonoBehaviour {
         state.lunaRescued = true;
         StateChanged?.Invoke();
         return true;
+    }
+
+    // Called by LunaExitSequence when Luna has left through the door.
+    public void RegisterLunaExited() {
+        if (!state.lunaRescued || state.lunaExited) return;
+        state.lunaExited = true;
+        StateChanged?.Invoke();
     }
 
     bool IsValidId(string id) {
