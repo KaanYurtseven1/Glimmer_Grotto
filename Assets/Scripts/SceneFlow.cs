@@ -61,9 +61,10 @@ public static class SceneFlow {
 
     // ---- Same session ----
 
-    // False while the final exit is locked, or when no next scene can be loaded.
+    // False while the exit is locked, or when no next scene can be loaded.
     public static bool CanLeaveCurrentLevel() {
         string current = SceneManager.GetActiveScene().name;
+        if (LockedExit.IsLocked) return false; // a Gloop is still alive (Level3, Level4)
         if (current == Level4 && !IsFinalExitUnlocked()) return false;
         string next = SceneAfter(current);
         if (next == null) {
