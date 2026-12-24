@@ -67,7 +67,7 @@ public class EnemyHealth : MonoBehaviour {
         // Harmless at once; the object stays only for the length of the flash.
         if (TryGetComponent(out EnemyMovement movement)) movement.enabled = false;
         foreach (Collider2D c in GetComponentsInChildren<Collider2D>()) c.enabled = false;
-        if (TryGetComponent(out Rigidbody2D body)) body.velocity = Vector2.zero;
+        if (TryGetComponent(out Rigidbody2D body)) body.linearVelocity = Vector2.zero;
         Destroy(gameObject, FlashTime);
     }
 

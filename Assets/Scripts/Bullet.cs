@@ -3,7 +3,7 @@ public class Bullet:MonoBehaviour{
  const int Damage=1;
  [SerializeField] float bulletSpeed=20f; Rigidbody2D body; bool hit;
  void Awake(){body=GetComponent<Rigidbody2D>();Destroy(gameObject,8f);}
- public void Launch(float direction){body.velocity=new Vector2(direction*bulletSpeed,0);}
+ public void Launch(float direction){body.linearVelocity=new Vector2(direction*bulletSpeed,0);}
  // The first contact uses up the star, so one star can never damage twice.
  void OnCollisionEnter2D(Collision2D c){
   if(hit)return;hit=true;

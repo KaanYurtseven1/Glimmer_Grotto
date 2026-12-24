@@ -180,7 +180,7 @@ public class GloopKing : MonoBehaviour {
         StopAllCoroutines();
         ClearAttacks();
         audioSource.Stop();
-        body.velocity = Vector2.zero;
+        body.linearVelocity = Vector2.zero;
         body.position = startPosition; // the slam may have been stopped in the air
     }
 
@@ -233,7 +233,7 @@ public class GloopKing : MonoBehaviour {
 
     // Standing on a platform, not at the top of a jump.
     bool IsPlayerOnPlatform() =>
-        player && player.position.y - startPosition.y > platformHeight && Mathf.Abs(player.velocity.y) < 0.1f;
+        player && player.position.y - startPosition.y > platformHeight && Mathf.Abs(player.linearVelocity.y) < 0.1f;
 
     // ---- Corrupted Spit: orbs in a straight line to where the player is at each shot ----
 

@@ -46,7 +46,7 @@ public class FallingSpike : MonoBehaviour {
         isFalling = true;
         speed = fallingSpeed;
         body.simulated = true;
-        body.velocity = Vector2.down * speed;
+        body.linearVelocity = Vector2.down * speed;
     }
 
     // A waiting spike stays on the ceiling; a falling one finishes its fall without hurting.

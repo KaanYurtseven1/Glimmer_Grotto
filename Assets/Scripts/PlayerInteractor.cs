@@ -69,7 +69,7 @@ public class PlayerInteractor : MonoBehaviour {
         Interactable best = null;
         float bestDistance = 0f;
         Vector2 center = body.bounds.center;
-        body.OverlapCollider(filter, overlaps);
+        body.Overlap(filter, overlaps);
         foreach (Collider2D other in overlaps) {
             if (!other.TryGetComponent(out Interactable candidate) || !candidate.CanInteract) continue;
             float distance = (candidate.Position - center).sqrMagnitude;

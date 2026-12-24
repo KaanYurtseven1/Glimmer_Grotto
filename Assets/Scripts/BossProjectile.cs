@@ -35,7 +35,7 @@ public class BossProjectile : MonoBehaviour {
 
     public void Launch(Vector2 launchVelocity) {
         velocity = launchVelocity;
-        body.velocity = velocity;
+        body.linearVelocity = velocity;
         hitbox.enabled = true;
         flying = true;
     }
@@ -57,7 +57,7 @@ public class BossProjectile : MonoBehaviour {
     void Finish() {
         flying = false;
         hitbox.enabled = false;
-        body.velocity = Vector2.zero;
+        body.linearVelocity = Vector2.zero;
         if (!burst) { Destroy(gameObject); return; }
         if (halo) halo.enabled = false;
         animator.runtimeAnimatorController = burst;
